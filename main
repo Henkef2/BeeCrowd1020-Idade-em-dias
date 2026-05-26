@@ -1,0 +1,36 @@
+import java.io.IOException;
+import java.util.Scanner;
+
+// The main method must be in a class named "Main".
+class Main {
+    public static void main(String[] args) throws IOException {
+
+        //Locale.setDefault(Locale.US);
+        Scanner input = new Scanner(System.in);
+
+        int totalDias = input.nextInt();  
+        
+        int ano = totalDias / 365; //calcular a quantidade de anos
+        int mes = (totalDias % 365) / 30; //pega o resto dos dias e calcula os meses
+    	int dia = (totalDias % 365) % 30; //pega o que sobrou dos meses para descobrir os dias restantes
+					
+//imprime cada resultado em uma linha diferente
+    	System.out.println( ano + " ano(s)" );
+        System.out.println( mes + " mes(es)" ); 
+        System.out.println( dia + " dia(s)" ); 
+
+        input.close();
+
+    }
+
+
+    /*
+    O que mudou na matemática?
+totalDias / 365: Descobre quantos anos cheios cabem no valor digitado.
+totalDias % 365: Descarta os anos e fica apenas com os dias que sobraram.
+/ 30: Pega a sobra dos anos e descobre quantos meses cheios de 30 dias cabem ali.
+% 30: Pega o resto final de tudo, que são os dias que não conseguiram completar um mês inteiro.
+Você precisa exibir o texto exatamente nesse formato de "ano(s)", "mes(es)" e "dia(s)" (comum em plataformas como o Beecrowd/URI), ou precisa de alguma formatação diferente na saída?
+
+
+*/
